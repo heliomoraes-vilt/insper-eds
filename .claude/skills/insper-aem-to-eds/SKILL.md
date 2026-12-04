@@ -53,8 +53,9 @@ Combinado com o dev em 16/11/2026. Em toda decisão, teste e entrega, nesta orde
 1. **Visual:** o bloco no dev fica igual ao componente em PROD
    (`https://www.insper.edu.br/pt/home`), medido no **Claude in Chrome**.
 2. **Lógica do componente e vínculo com Content Fragments:** interações, estados,
-   regras, dados e falhas iguais ao original, incluindo o que vem de CF (GraphQL ou
-   resolvido no servidor).
+   regras, dados e falhas iguais ao original, incluindo o que vem de CF ou de outro
+   dado do backend. No EDS, esse dado chega por servlet no publish do portal
+   ([references/dados-do-servidor.md](references/dados-do-servidor.md)).
 3. **Autoria de imagens:** imagens que variam por página viram campo de imagem do
    bloco.
 4. **Placeholders de textos simples:** labels, aria, tooltips e textos padrão vão

@@ -15,7 +15,7 @@ em 26 templates visuais, 29 famílias de bloco) está em [escopo-do-site.md](esc
 | Renderização | React 16 no SPA Editor (`aem-react-editable-components`, `model.json`, `react-router`) | HTML do servidor, decorado por blocos em JS puro (`scripts/aem.js`), sem build |
 | Componente | Componente React + `.style.tsx` + Sling Model + `_cq_dialog` (≈60 componentes, ≈107 Sling Models) | Bloco `blocks/<bloco>/` com `.js`, `.css` e `_<bloco>.json` |
 | Autoria | SPA Editor e diálogos | Universal Editor; models agregados em `component-*.json` por `npm run build:json` |
-| Dados do servidor | Sling Model resolve CF, GraphQL e árvore de páginas | Campo autorado, endpoint publicado lido no browser, ou valor fixo no bloco ([ADR 0003](../adr/0003-reescrever-componentes-react-como-blocos.md)) |
+| Dados do servidor | Sling Model resolve CF, GraphQL e árvore de páginas | Campo autorado, servlet GET no publish do portal lido no browser, ou valor fixo no bloco ([ADR 0003](../adr/0003-reescrever-componentes-react-como-blocos.md), [ADR 0005](../adr/0005-dados-do-backend-por-servlet-no-portal.md)) |
 | Header e footer | Experience Fragments | Fragmentos `/nav` e `/footer`, blocos `header` e `footer` |
 | Estilo | `styled-components`, tema por contexto | CSS escopado em `.<bloco>`, tokens em `styles/tokens.css`, tema claro/escuro por variáveis |
 | Textos fixos | No código React | Tabela de placeholders por idioma (`/<lang>/placeholders.json`), com o texto do portal como fallback |
@@ -120,10 +120,10 @@ não há pacote de conteúdo; o conteúdo que vai ao author sai do conversor.
 | 1 | **Repo de destino.** Decidido em 03/12/2026: a migração segue neste repo, e o `novo-eds-demo` fica como demo. As duas skills de porte, `insper-aem-to-eds` e `insper-aem-page-to-eds`, e o agente `porte-executor` estão versionados aqui (04/12/2026). | Resolvida |
 | 2 | **Convivência.** Corte único ou por caminho, com a CDN mandando as rotas migradas ao EDS e o resto ao AEM. | Por caminho, template a template |
 | 3 | **Configuração do site.** `fstab.yaml` (o que este repo usa hoje) ou serviço de configuração em `tools.aem.live` (o `AGENTS.md` do boilerplate de documentos dá o `fstab.yaml` como aposentado). | Serviço de configuração |
-| 4 | **Content Fragments.** Ler no browser por consulta persistida publicada, ou levar os valores para campos do bloco. | Por bloco, na entrevista do porte |
+| 4 | **Content Fragments e dados do backend.** Decidido em 04/12/2026: o bloco lê de um servlet GET no publish do portal, que continua no ar servindo o site atual e o EDS. Persisted query no browser fica descartada ([ADR 0005](../adr/0005-dados-do-backend-por-servlet-no-portal.md)). Servlet novo é código do `new-portal`, entregue pelo fluxo de lá. | Resolvida |
 | 5 | **Busca.** O portal tem servlet de busca e motor externo; o EDS não tem servidor. | Wayfinder dedicado |
 | 6 | **AEM do site EDS.** O `fstab.yaml` aponta para o author `p34812`, mas DAM, CFs, a integração com o Lyceum e o indexador do Turing estão no AEM do portal (`p120653`). | Site final autorado no AEM do portal, como o ADR 0002 supõe; `p34812` fica como sandbox |
-| 7 | **Rota até o publish.** Persisted queries, `/bin/search*`, `/bin/events` e o servlet do Instagram estão no publish do portal. | Rota no mesmo domínio pela CDN própria, sem CORS, com `Cache-Control` nas queries |
+| 7 | **Rota até o publish.** Os servlets que o EDS chama estão no publish do portal: `/bin/search*`, `/bin/events`, o do Instagram e os novos da decisão 4. | Rota no mesmo domínio pela CDN própria, sem CORS, com `Cache-Control` em cada servlet |
 | 8 | **Caixa do curso.** Concurso vigente, vouchers e campanhas são calculados no servidor, e o código do voucher não pode ir para JSON público. | Servlet GET no publish que devolve a caixa pronta, reaproveitando o código atual; o bloco só renderiza |
 | 9 | **Tema.** Cada instância de componente aponta para um CF de cores. | Lista fechada de variantes no CSS; o conversor troca o caminho do CF pelo nome da variante. Contar os CFs de tema antes |
 | 10 | **Indexação da busca.** O Turing é alimentado por eventos de replicação do AEM. | Publicar uma página pela UE e verificar o evento antes de portar páginas indexadas; plano B: alimentar o Turing pelo índice do EDS |

@@ -139,13 +139,13 @@ continuam vindo do publish, e para isso o EDS precisa de uma rota até ele.
 
 | Endpoint no publish | Quem chama | O que vira no EDS |
 | --- | --- | --- |
-| `getCourseByPath` (persisted query) | `banner-v2`, `banner-ee`, `banner` (até 3 vezes por página; o `banner` manda um parâmetro aleatório que derruba qualquer cache) | uma busca por página, compartilhada pelos blocos de curso |
+| `getCourseByPath` (persisted query) | `banner-v2`, `banner-ee`, `banner` (até 3 vezes por página; o `banner` manda um parâmetro aleatório que derruba qualquer cache) | um servlet (decisões 4 e 8), com uma busca por página compartilhada pelos blocos de curso |
 | `getValidPricesByCourseId`, `getDisciplinesByCourseId` | `pricetable`, `disciplineAccordion` | idem, pelo `cursoId` |
-| `getNewsByPath`, `getKnowledgeByPath`, `getWebinarByPath` | `news`, `knowledge`, `webinar` | bloco lê a query, ou o conteúdo vira página |
-| `allGeniosByExpertisePath` | `genio`, ao escolher a especialidade | bloco lê a query |
+| `getNewsByPath`, `getKnowledgeByPath`, `getWebinarByPath` | `news`, `knowledge`, `webinar` | servlet no publish (decisão 4), ou o conteúdo vira página |
+| `allGeniosByExpertisePath` | `genio`, ao escolher a especialidade | servlet no publish (decisão 4) |
 | `/bin/search/proxy`, `/bin/search/list/proxy`, `/bin/search/suggestions` | busca do header, `specificTabSearch`, `courseSearchBar`, `newsList`, `carousel-ee` | proxy do motor de busca continua no publish (decisão 5) |
 | `/bin/events` | `events`, `eventCarousel` | idem |
-| `/api/assets/…json`, `jcr:content.json`, `.tags.json` | `teacher` | campos autorados ou query de docente |
+| `/api/assets/…json`, `jcr:content.json`, `.tags.json` | `teacher` | campos autorados ou servlet de docente (decisão 4) |
 | DSpace (`repositorio-api.insper.edu.br`) | abas de pesquisa da busca | chamada direta do bloco, como hoje |
 
 O publish tem 14 persisted queries, nenhuma com `Cache-Control`. O dispatcher também não
@@ -179,7 +179,7 @@ flutuante: quem escolhe a turma avisa os outros. O
 | URL | `/<idioma>/caminho`, minúsculas, sem `.html`, sem barra final; sem idioma → `/pt` (301); `/content/insper-portal/*.html` → caminho curto (301) | caminhos do site EDS já são curtos; as normalizações vão para a CDN própria |
 | Hosts | `insper.edu.br` e `ee.insper.edu.br` no mesmo farm | dois hosts na CDN própria apontando para o mesmo site, ou dois sites |
 | Redirects | 389 institucionais (169 são arquivos `/pt/noticias/AAAA/MM`), 257 da EE, presos ao host `ee` e repassando só os `utm_*`; `/wp-content/uploads/*` → DAM; vanity URLs | os por caminho vão para `redirects`; os presos ao host e os por prefixo, para a CDN |
-| Cache | tudo cacheável, invalidado por ativação; qualquer query string fura o cache; queries GraphQL sem cache | o `aem.live` cuida do HTML; as queries precisam de `Cache-Control` no publish |
+| Cache | tudo cacheável, invalidado por ativação; qualquer query string fura o cache; queries GraphQL sem cache | o `aem.live` cuida do HTML; os servlets precisam de `Cache-Control` no publish |
 | SEO | título, descrição e canonical do Core (`cq:canonicalUrl` sobrepõe); `noindex` para `curso-customizado-ee`; `hreflang` pt/en + `x-default`; JSON para LLM em `<noscript>`; nenhuma tag `og:` | metadados da página; `og:` passa a existir; `hreflang` e o `noindex` por template são código nosso |
 | Sitemap e robots | sitemap do Sling sob demanda; `robots.txt` e `sitemap-misc.xml` no DAM | configuração de sitemap do EDS; `robots.txt` do site |
 | Cabeçalhos | `X-Frame-Options`; sem CSP, sem HSTS, sem CORS no publish; imagens forçadas a `image/jpeg` e JSON a `text/plain` | decidir CSP e HSTS; CORS ou rota no mesmo domínio para o EDS chamar o publish |

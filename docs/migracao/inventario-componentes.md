@@ -69,7 +69,7 @@ aprovado.
 | 3 | `accordion` | accordion | 213 | — | ✅ |
 | 4 | `breadcrumb` | breadcrumb | 274 | árvore de páginas → derivada no browser | 🔵 |
 | 5 | `generic-list` | genericList | 307 | — | ⬜ |
-| 6 | `knowledge` | knowledge | 369 | GraphQL | ⬜ |
+| 6 | `knowledge` | knowledge | 369 | GraphQL → servlet | ⬜ |
 | 7 | `embed` | embed, embedCore | 452 | — | ⬜ |
 | 8 | `topics` | topics | 461 | — | ✅ com autoria (Fase 2) |
 | 9 | `columns` / seção | containergrid, spacer | 608 | — | ⬜ |
@@ -80,13 +80,13 @@ aprovado.
 
 | # | Bloco | Componentes AEM | Linhas | Dados | Status |
 | --- | --- | --- | --- | --- | --- |
-| 12 | `discipline-accordion` | disciplineAccordion | 328 | GraphQL | ⬜ |
+| 12 | `discipline-accordion` | disciplineAccordion | 328 | GraphQL → servlet | ⬜ |
 | 13 | `banner-sidebar` | bannersidebar | 422 | — | ⬜ |
 | 14 | `anchor-nav` | anchorNavigation | 477 | — | ⬜ |
 | 15 | `tabs` | genericTab, genericTabV2 | 488 | — | ⬜ |
-| 16 | `price-table` | pricetable | 556 | GraphQL | ⬜ |
+| 16 | `price-table` | pricetable | 556 | GraphQL → servlet | ⬜ |
 | 17 | `cookie-consent` | cookieConsent | 572 | — | ⬜ |
-| 18 | `webinar` | webinar | 596 | GraphQL | ⬜ |
+| 18 | `webinar` | webinar | 596 | GraphQL → servlet | ⬜ |
 | 19 | `course-search` | courseSearchBar | 647 | busca | ⬜ |
 | 20 | `teacher` | teacher | 655 | CF resolvido no servidor ⚠️ | ⬜ |
 | 21 | `whatsapp-button` | whatsapp-floating-button | 686 | — | ⬜ |
@@ -99,16 +99,18 @@ aprovado.
 
 | # | Bloco | Componentes AEM | Linhas | Dados | Status |
 | --- | --- | --- | --- | --- | --- |
-| 26 | `genio` | genio (+ Wizard) | 1.155 | GraphQL | ⬜ |
+| 26 | `genio` | genio (+ Wizard) | 1.155 | GraphQL → servlet | ⬜ |
 | 27 | `instructors` | carouselinstructors | 1.322 | sem contrato de dados ⚠️ | ⬜ |
-| 28 | `news` | news, newsList | 1.695 | GraphQL + busca | 🟡 só `newsList` |
+| 28 | `news` | news, newsList | 1.695 | GraphQL → servlet; busca | 🟡 só `newsList` |
 | 29 | `events` | events, eventCarousel, eventDetails | 2.199 | `/bin/events` | ⬜ |
 | 30 | `header` | header | 3.738 | sem contrato de dados ⚠️ | ⬜ |
 | 31 | `search` | search, specificTabSearch | 6.907 | busca (proxy do motor externo) | ⬜ |
-| 32 | `course-banner` | banner, banner-v2, banner-ee (+ CourseBox) | 8.656 | GraphQL | 🟡 caminho de CF |
+| 32 | `course-banner` | banner, banner-v2, banner-ee (+ CourseBox) | 8.656 | GraphQL → servlet (decisão 8) | 🟡 caminho de CF |
 
 ⚠️ "Sem contrato de dados": o Sling Model monta os dados no servidor. O porte começa pela
 leitura do model e do service (padrão do `instagram-timeline`).
+"GraphQL → servlet": o React lia uma persisted query no browser; no EDS, o bloco lê de um
+servlet no publish do portal ([ADR 0005](../adr/0005-dados-do-backend-por-servlet-no-portal.md)).
 
 ## Não viram bloco (7)
 
