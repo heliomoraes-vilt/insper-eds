@@ -5,7 +5,8 @@ Edge Delivery Services com autoria no AEM pela Universal Editor. Este documento 
 muda em cada camada, em que ordem a migração anda e qual ferramenta entra em cada etapa. A
 instalação e o uso das ferramentas estão em [tooling-ia.md](tooling-ia.md). O que o portal
 faz por baixo das páginas (templates, modelo de CF, dados, integrações e entrega) está em
-[fluxos-e-estruturas.md](fluxos-e-estruturas.md).
+[fluxos-e-estruturas.md](fluxos-e-estruturas.md). O tamanho do site inteiro (5.024 páginas
+em 26 templates visuais, 29 famílias de bloco) está em [escopo-do-site.md](escopo-do-site.md).
 
 ## Origem e destino
 

@@ -15,7 +15,9 @@ comando, porque só o dev dispara essas skills.
 
 O **inventário** `docs/migracao/inventario-componentes.md` diz quais blocos estão
 portados (✅). O **mapa** `docs/migracao/fluxos-e-estruturas.md` diz o que o portal faz em
-volta das páginas.
+volta das páginas. O **escopo do site** `docs/migracao/escopo-do-site.md` agrupa as 5.024
+páginas em 26 templates visuais: serve para escolher o template e conferir a contagem do
+relatório, não como template do AEM.
 
 ## Ordem de execução e modelos
 

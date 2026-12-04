@@ -16,7 +16,10 @@ resto às skills do plugin `mattpocock-skills`. Nos **portões** (`/to-spec`,
 pode disparar. Os portões são também a aprovação do dev, bloco a bloco.
 
 O **inventário** é o plano vivo: `docs/migracao/inventario-componentes.md` do
-`insper-eds`. Ele diz o próximo bloco, o tamanho do original e o status de cada um.
+`insper-eds`. Ele diz o próximo bloco, o tamanho do original e o status de cada um. O
+**escopo do site** (`docs/migracao/escopo-do-site.md`) diz em quantas páginas e com quantas
+variantes visuais cada bloco aparece no site: as variantes entram na entrevista e no
+catálogo de testes.
 
 ## Ordem de execução e modelos
 
