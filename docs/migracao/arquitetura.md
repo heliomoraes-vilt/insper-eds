@@ -58,7 +58,8 @@ A migração anda em duas unidades, cada uma com a sua skill Insper:
   diálogo quando uma página precisa deles. Cada porte parte do bloco já portado mais
   parecido.
 - **Template**: as páginas de um template são convertidas em lote a partir do pacote de
-  conteúdo (`insper-aem-page-to-eds`), só com blocos já portados.
+  conteúdo (`insper-aem-page-to-eds`, também versionada aqui), só com blocos já
+  portados.
 
 Ondas:
 
@@ -88,12 +89,12 @@ Um bloco ou template está pronto quando renderiza no preview igual a PROD, a 14
 | Requisitos | Entendimento confirmado, termos no `GLOSSARY.md`, decisões em `docs/adr/` | `grilling`, `domain-modeling`; `/wayfinder` quando há neblina |
 | Spec e tickets | `.scratch/<esforço>/spec.md` e `issues/NN-*.md` | `/to-spec`, `/to-tickets` (só o dev dispara) |
 | Contrato de autoria | `_<bloco>.json` com definição, model e filtro | Adobe `ue-component-model`, `content-modeling` |
-| Testes do original | Catálogo de cenários com origem e esperado | `insper-aem-to-eds` (`references/testes-portados.md`) sobre os testes Playwright, Jest e JUnit do `new-portal` |
+| Testes do original | Catálogo de cenários com origem e esperado | `insper-aem-to-eds` (`references/testes-portados.md`) sobre os testes Playwright, Jest e JUnit do `new-portal`; nas páginas, `insper-aem-page-to-eds` (`references/testes-de-pagina.md`) sobre os specs que abrem páginas do template |
 | Implementação | Bloco e teste no mesmo commit | `/implement` → agente `porte-executor` (Sonnet) com `tdd`; revisão e commit no Opus; Adobe `building-blocks`, `testing-blocks` |
 | Header e marca | `header` 1:1 com PROD, tokens de marca | Adobe `migrate-header`, `brand-setup` |
 | Revisão | Relatório de revisão | `code-review` (Matt Pocock) e `code-review` da Adobe |
 | PR | Corpo com antes/depois e link do preview | `pr` |
-| Páginas | Pacote de conteúdo, relatório de páginas | `insper-aem-page-to-eds` |
+| Páginas | Conversor, pacote de conteúdo, relatório de páginas | `insper-aem-page-to-eds`; conversor pelo `porte-executor` (Sonnet) com `tdd`; instalação pelo dev |
 
 As skills de importação da Adobe (`page-import`, `scrape-webpage`, `generate-import-html`)
 geram HTML para Document Authoring. Aqui elas servem para analisar uma página de PROD quando
@@ -115,7 +116,7 @@ não há pacote de conteúdo; o conteúdo que vai ao author sai do conversor.
 
 | # | Decisão | Recomendação |
 | --- | --- | --- |
-| 1 | **Repo de destino.** Decidido em 03/12/2026: a migração segue neste repo, e o `novo-eds-demo` fica como demo. A `insper-aem-to-eds` está versionada aqui. Falta a `insper-aem-page-to-eds`, que ainda só existe em `~/.claude/skills/` de quem a mantém. | Versionar a `insper-aem-page-to-eds` aqui também |
+| 1 | **Repo de destino.** Decidido em 03/12/2026: a migração segue neste repo, e o `novo-eds-demo` fica como demo. As duas skills de porte, `insper-aem-to-eds` e `insper-aem-page-to-eds`, e o agente `porte-executor` estão versionados aqui (04/12/2026). | Resolvida |
 | 2 | **Convivência.** Corte único ou por caminho, com a CDN mandando as rotas migradas ao EDS e o resto ao AEM. | Por caminho, template a template |
 | 3 | **Configuração do site.** `fstab.yaml` (o que este repo usa hoje) ou serviço de configuração em `tools.aem.live` (o `AGENTS.md` do boilerplate de documentos dá o `fstab.yaml` como aposentado). | Serviço de configuração |
 | 4 | **Content Fragments.** Ler no browser por consulta persistida publicada, ou levar os valores para campos do bloco. | Por bloco, na entrevista do porte |

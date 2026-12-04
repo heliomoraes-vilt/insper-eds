@@ -14,8 +14,9 @@ quando usar cada peça. Versões conferidas em 03/12/2026.
 | Graphify CLI (`graphifyy` no PyPI, 0.9.125) | Grafo de conhecimento do código | máquina | `uv tool`, em `~/.local/bin/graphify` |
 | Graphify skill e hooks | `/graphify` e lembrete de consultar o grafo antes de buscar | projeto | `.claude/skills/graphify/`, hooks em `.claude/settings.json`, seção no `CLAUDE.md` e `.claude/CLAUDE.md` |
 | Skill `insper-aem-to-eds` | Porte de um componente para um bloco | projeto | `.claude/skills/insper-aem-to-eds/` |
-| Agente `porte-executor` (Sonnet) | Implementa um ticket do porte com `tdd`; a sessão do porte, no Opus, planeja, revisa e commita | projeto | `.claude/agents/porte-executor.md` |
-| Demais skills `insper-*` | Porte de páginas e gates do portal | máquina e `new-portal` | `~/.claude/skills/`, `new-portal/.claude/skills/` |
+| Skill `insper-aem-page-to-eds` | Porte das páginas de um template pelo conversor `tools/page-port/` | projeto | `.claude/skills/insper-aem-page-to-eds/` |
+| Agente `porte-executor` (Sonnet) | Implementa um ticket do porte, de bloco ou do conversor de páginas, com `tdd`; a sessão do porte, no Opus, planeja, revisa e commita | projeto | `.claude/agents/porte-executor.md` |
+| Demais skills `insper-*` | Showcase de componentes e gates do portal | máquina e `new-portal` | `~/.claude/skills/`, `new-portal/.claude/skills/` |
 
 ## Primeira vez numa máquina
 
@@ -58,14 +59,14 @@ quando usar cada peça. Versões conferidas em 03/12/2026.
    Insper. Fazer o mesmo com o `figma`. Quem já tem o conector Figma ligado no claude.ai
    vê as ferramentas do Figma duas vezes: desligar um dos dois.
 4. Skills Insper:
-   - `insper-aem-to-eds` vem com este repo. Numa sessão aberta em outro repo, adicionar
-     este repo à sessão: as skills de `.claude/skills/` de uma pasta adicionada também
-     carregam, e o [inventário](inventario-componentes.md) fica acessível.
-   - Quem tem uma cópia pessoal em `~/.claude/skills/insper-aem-to-eds` precisa tirá-la de
-     lá: a skill pessoal tem precedência sobre a do projeto e esconderia a versionada.
+   - `insper-aem-to-eds`, `insper-aem-page-to-eds` e o agente `porte-executor` vêm com
+     este repo. Numa sessão aberta em outro repo, adicionar este repo à sessão: as skills
+     de `.claude/skills/` de uma pasta adicionada também carregam, e o
+     [inventário](inventario-componentes.md) fica acessível.
+   - Quem tem uma cópia pessoal em `~/.claude/skills/insper-aem-to-eds` ou
+     `~/.claude/skills/insper-aem-page-to-eds` precisa tirá-la de lá: a skill pessoal tem
+     precedência sobre a do projeto e esconderia a versionada.
    - As de gate do portal estão versionadas em `new-portal/.claude/skills/`.
-     `insper-aem-page-to-eds` ainda só existe em `~/.claude/skills/` de quem a mantém
-     (decisão 1 da [arquitetura](arquitetura.md#decisões-em-aberto)).
 5. Conferir:
 
    ```powershell
@@ -153,7 +154,7 @@ não gravam no author.
 | Skill | Uso na migração |
 | --- | --- |
 | `insper-aem-to-eds` | Porte de um bloco a partir do bloco já portado mais parecido, com os testes do original portados num catálogo, o uso nas páginas do pacote de referência e medição em PROD pelo Claude in Chrome; lê e atualiza o [inventário](inventario-componentes.md). A ordem das etapas e o modelo de cada uma estão no `SKILL.md` |
-| `insper-aem-page-to-eds` | Porte das páginas de um template a partir do pacote de conteúdo |
+| `insper-aem-page-to-eds` | Porte das páginas de um template a partir do pacote de conteúdo, só com blocos ✅ no inventário: os testes de página do portal portados num catálogo, o fluxo e os metadados do template tirados do [mapa de fluxos](fluxos-e-estruturas.md), e o conversor `tools/page-port/` implementado pelo `porte-executor`. A ordem das etapas e o modelo de cada uma estão no `SKILL.md` |
 | `insper-component-showcase` | Autorar no author local do portal os estados que PROD não exercita, para medir a referência |
 | `insper-code-review`, `insper-dod-check`, `insper-generate-tests`, `insper-deploy-*`, `insper-doctor`, `insper-task-from-pdf`, `insper-spec-from-task`, `insper-internal-task` | No `new-portal` (Artemis, Maven, Cloud Manager), quando o porte gera mudança ou tarefa no portal |
 
