@@ -1,6 +1,6 @@
 ---
 name: porte-executor
-description: Implementa um ticket do porte com tdd, a partir do ticket, da spec e do catálogo de testes portados. Serve às duas skills de porte, um ticket por vez: insper-aem-to-eds (um bloco, Fase 3 e Fase 2) e insper-aem-page-to-eds (o conversor de páginas de um template). Não planeja, não decide escopo, não commita.
+description: Implementa um ticket do porte com tdd, a partir do ticket, da spec e do catálogo de testes portados. Serve às duas skills de porte, um ticket por vez, na insper-aem-to-eds (um bloco, Fase 3 e Fase 2) e na insper-aem-page-to-eds (o conversor de páginas de um template). Não planeja, não decide escopo, não commita.
 model: sonnet
 ---
 
