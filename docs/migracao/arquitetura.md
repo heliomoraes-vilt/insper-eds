@@ -3,7 +3,9 @@
 Arquitetura da migração do portal Insper, hoje um SPA React no AEM as a Cloud Service, para
 Edge Delivery Services com autoria no AEM pela Universal Editor. Este documento diz o que
 muda em cada camada, em que ordem a migração anda e qual ferramenta entra em cada etapa. A
-instalação e o uso das ferramentas estão em [tooling-ia.md](tooling-ia.md).
+instalação e o uso das ferramentas estão em [tooling-ia.md](tooling-ia.md). O que o portal
+faz por baixo das páginas (templates, modelo de CF, dados, integrações e entrega) está em
+[fluxos-e-estruturas.md](fluxos-e-estruturas.md).
 
 ## Origem e destino
 
@@ -117,3 +119,11 @@ não há pacote de conteúdo; o conteúdo que vai ao author sai do conversor.
 | 3 | **Configuração do site.** `fstab.yaml` (o que este repo usa hoje) ou serviço de configuração em `tools.aem.live` (o `AGENTS.md` do boilerplate de documentos dá o `fstab.yaml` como aposentado). | Serviço de configuração |
 | 4 | **Content Fragments.** Ler no browser por consulta persistida publicada, ou levar os valores para campos do bloco. | Por bloco, na entrevista do porte |
 | 5 | **Busca.** O portal tem servlet de busca e motor externo; o EDS não tem servidor. | Wayfinder dedicado |
+| 6 | **AEM do site EDS.** O `fstab.yaml` aponta para o author `p34812`, mas DAM, CFs, a integração com o Lyceum e o indexador do Turing estão no AEM do portal (`p120653`). | Site final autorado no AEM do portal, como o ADR 0002 supõe; `p34812` fica como sandbox |
+| 7 | **Rota até o publish.** Persisted queries, `/bin/search*`, `/bin/events` e o servlet do Instagram estão no publish do portal. | Rota no mesmo domínio pela CDN própria, sem CORS, com `Cache-Control` nas queries |
+| 8 | **Caixa do curso.** Concurso vigente, vouchers e campanhas são calculados no servidor, e o código do voucher não pode ir para JSON público. | Servlet GET no publish que devolve a caixa pronta, reaproveitando o código atual; o bloco só renderiza |
+| 9 | **Tema.** Cada instância de componente aponta para um CF de cores. | Lista fechada de variantes no CSS; o conversor troca o caminho do CF pelo nome da variante. Contar os CFs de tema antes |
+| 10 | **Indexação da busca.** O Turing é alimentado por eventos de replicação do AEM. | Publicar uma página pela UE e verificar o evento antes de portar páginas indexadas; plano B: alimentar o Turing pelo índice do EDS |
+| 11 | **Hosts e redirects.** `insper.edu.br` e `ee.insper.edu.br` no mesmo farm; 257 redirects presos ao host `ee`, que só repassam os `utm_*`. | Regras de borda na CDN própria; os redirects por caminho vão para `redirects` |
+
+Fluxos, estruturas e o que motiva as decisões 6 a 11: [fluxos-e-estruturas.md](fluxos-e-estruturas.md).
