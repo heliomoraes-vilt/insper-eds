@@ -62,6 +62,13 @@ Copiar do `insper-eds`, com os testes:
 A planilha de placeholders no author é escrita num ambiente compartilhado: criar com o
 dev, ou deixar com ele um roteiro (skill `wizard`).
 
+**Design system.** Se o repo ainda não tem `styles/tokens.css`, trazer do
+`insper-eds`: `styles/tokens.css` (com o `<link>` no `head.html`, antes do
+`styles.css`), os `@font-face` do Inter e do Playfair no `fonts.css`, os `.woff2` em
+`fonts/` e as regras de RTL do `.stylelintrc.json`. Se o `.hlxignore` esconde `docs/`,
+a vitrine precisa da exceção `!docs/design-system/`. Regras de uso em
+`docs/design-system/README.md` do `insper-eds`.
+
 ## 4. Playwright
 
 - `npm i -D @playwright/test` e `npx playwright install chromium`.

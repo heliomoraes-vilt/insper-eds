@@ -160,10 +160,15 @@ Exemplos no repo: `blocks/hero/` (campos + `hero-cta`), `blocks/accordion/`.
 
 ## Tema e tokens
 
-O site tem tema claro/escuro (`prefers-color-scheme` + `html[data-theme]`). Cores de
-**texto e fundo** usam os tokens com o valor do portal como fallback:
-`color: var(--text-color, #000)`, `background-color: var(--background-color, #fff)`.
-Cores de marca (vermelho `#E50505`, ativo `#C7321F`, cores das redes) ficam fixas.
+O CSS do bloco usa os tokens de `styles/tokens.css`: os semânticos
+(`--color-text-muted`, `font: var(--type-body-lg)`, `--space-md`, `--grid-margin`),
+medidas em rem e propriedades lógicas. A tabela `colors.<nome>` → token, os estilos de
+texto e os breakpoints estão em `docs/design-system/README.md`; a medida em px da
+`referencia.md` dá o primitivo direto (`24px` → `--space-24`).
+
+O site ainda tem o tema claro/escuro do boilerplate (`prefers-color-scheme` +
+`html[data-theme]`), e os semânticos ainda não têm valores escuros (decisão 3 do
+design system). O caso de teste do tema escuro continua valendo para cada bloco.
 Ícone preto fixo vira `fill="currentColor"`, ou some no escuro.
 
 ## Placeholders

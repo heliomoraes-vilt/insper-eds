@@ -14,7 +14,7 @@ instalação e o uso das ferramentas estão em [tooling-ia.md](tooling-ia.md).
 | Autoria | SPA Editor e diálogos | Universal Editor; models agregados em `component-*.json` por `npm run build:json` |
 | Dados do servidor | Sling Model resolve CF, GraphQL e árvore de páginas | Campo autorado, endpoint publicado lido no browser, ou valor fixo no bloco ([ADR 0003](../adr/0003-reescrever-componentes-react-como-blocos.md)) |
 | Header e footer | Experience Fragments | Fragmentos `/nav` e `/footer`, blocos `header` e `footer` |
-| Estilo | `styled-components`, tema por contexto | CSS escopado em `.<bloco>`, tokens em `styles/styles.css`, tema claro/escuro por variáveis |
+| Estilo | `styled-components`, tema por contexto | CSS escopado em `.<bloco>`, tokens em `styles/tokens.css`, tema claro/escuro por variáveis |
 | Textos fixos | No código React | Tabela de placeholders por idioma (`/<lang>/placeholders.json`), com o texto do portal como fallback |
 | Entrega | Publish + Dispatcher + CDN da Adobe | CDN do `aem.live` (`*.aem.page` / `*.aem.live`), domínio por CDN próprio |
 | Código | GitLab (Artemis) → Cloud Manager | GitHub + AEM Code Sync: merge na `main` publica o código |
@@ -63,9 +63,10 @@ Ondas:
 1. **Onda 0, fundação.** A base xwalk já está neste repo: `models/`, `component-*.json`,
    `scripts/editor-support.js`, `eslint-plugin-xwalk`, `merge-json-cli` e o hook de
    `build:json`, a conexão ao author, Playwright com `test/serve.mjs`,
-   `scripts/block-fields.js` e `scripts/placeholders.js` (`docs/porte-aem-eds.md`). Faltam
-   a grade e os tokens do portal, com as cores e os ícones primeiro (`colors` e `Icon()`
-   estão entre os nós mais ligados do grafo da origem), e o `header` e o `footer` do portal.
+   `scripts/block-fields.js` e `scripts/placeholders.js` (`docs/porte-aem-eds.md`). A grade
+   e os tokens do portal também ([design system](../design-system/README.md)). Faltam
+   aplicá-los à base do site, os ícones (`Icon()` e `colors` estão entre os nós mais
+   ligados do grafo da origem) e o `header` e o `footer` do portal.
 2. **Ondas por template.** O inventário do pacote (`inventario.py`) diz quais blocos cada
    template usa. A ordem é a de páginas destravadas por bloco portado. O plano vivo é o
    [inventário de componentes](inventario-componentes.md): os 60 componentes do portal em
@@ -103,7 +104,8 @@ não há pacote de conteúdo; o conteúdo que vai ao author sai do conversor.
 - **Dado pessoal**: pacotes de conteúdo e backups ficam numa pasta do scratchpad, nunca no
   repo, e não entram no Graphify. O grafo é só de código.
 - **Tudo que é commitado é servido** no `aem.live`. Arquivos de apoio vão para o
-  `.hlxignore` (dotfiles, `*.md`, `docs/`, `test/` e `graphify-out/` já estão).
+  `.hlxignore` (dotfiles, `*.md`, `docs/` menos a vitrine do design system, `test/` e
+  `graphify-out/` já estão).
 - `scripts/aem.js` é do fornecedor e não é editado.
 
 ## Decisões em aberto

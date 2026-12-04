@@ -192,6 +192,7 @@ With this information, you can construct URLs for the preview environment (same 
 
 - Porting a component, page or template from the AEM SPA portal (`new-portal`): read `docs/migracao/arquitetura.md` first. Block conventions, xwalk contract and tests: `docs/porte-aem-eds.md`.
 - Plugins, hooks and MCP servers are declared in `.claude/settings.json` and `.mcp.json`. Setup and use: `docs/migracao/tooling-ia.md`.
+- Block CSS: tokens from `styles/tokens.css`, rem, logical properties. Rules, breakpoints and portal → token map: `docs/design-system/README.md`.
 
 ## Contributing
 

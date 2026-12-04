@@ -128,7 +128,7 @@ restrição de IP precisa da regra `allow-aemmcp` no `cdn.yaml`.
 PROD é a referência visual de cada porte; o Figma complementa quando há design para o que
 PROD não mostra (estados, layouts novos, a grade do portal). `get_design_context` e
 `get_screenshot` dão a referência de um frame; `get_variable_defs` dá os tokens que viram
-variáveis em `styles/styles.css`. A skill `figma-to-content` da Adobe gera páginas de
+variáveis em `styles/tokens.css`. A skill `figma-to-content` da Adobe gera páginas de
 Document Authoring e não serve para este repo.
 
 ## Skills do Matt Pocock
