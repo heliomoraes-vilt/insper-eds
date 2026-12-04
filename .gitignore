@@ -13,3 +13,6 @@ helix-importer-ui
 !AGENTS.md
 test-results/
 playwright-report/
+
+# grafo local do graphify (regerado por `graphify update .`)
+graphify-out/

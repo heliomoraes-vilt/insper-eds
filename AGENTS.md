@@ -188,6 +188,11 @@ With this information, you can construct URLs for the preview environment (same 
 - Regularly update dependencies
 - Use the .hlxignore file to prevent files from being served (same format as .gitingnore)
 
+## Migration from the AEM SPA portal
+
+- Porting a component, page or template from the AEM SPA portal (`new-portal`): read `docs/migracao/arquitetura.md` first. Block conventions, xwalk contract and tests: `docs/porte-aem-eds.md`.
+- Plugins, hooks and MCP servers are declared in `.claude/settings.json` and `.mcp.json`. Setup and use: `docs/migracao/tooling-ia.md`.
+
 ## Contributing
 
 - Follow the existing code style and patterns
