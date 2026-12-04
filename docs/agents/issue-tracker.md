@@ -29,6 +29,8 @@ Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
 - **Claim**: set `Status: claimed` and save before any work.
 - **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
 
-## Porte AEM → EDS
+## Migração AEM SPA → EDS xwalk
 
-Cada porte de componente usa `.scratch/porte-<bloco>/`; a medição da referência fica em `referencia.md`, ao lado da spec.
+- Porte de um componente: `.scratch/porte-<bloco>/`, com a medição da referência em `referencia.md` ao lado da spec.
+- Porte de páginas de um template: `.scratch/paginas-<template>/`, com `mapa.md` e `relatorio.md` ao lado da spec.
+- Esforços com neblina (vários blocos, decisão de arquitetura em aberto): `/wayfinder` em `.scratch/<esforco>/map.md`.

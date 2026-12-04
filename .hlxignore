@@ -8,3 +8,5 @@ test/*
 _*
 playwright.config.js
 docs/*
+!docs/design-system/
+graphify-out/*

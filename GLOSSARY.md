@@ -33,3 +33,13 @@ _Avoid_: grade, ementa
 **Tópico**:
 Um item das etapas do processo seletivo ou do programa do curso.
 _Avoid_: passo, módulo (quando se fala do item do bloco)
+
+**Caixa do curso**:
+O quadro do banner de uma página de curso com a turma, as datas, o preço, os vouchers e o
+botão de inscrição, montado a partir dos CFs do curso.
+_Avoid_: box, course box, card de oferta
+
+**Concurso vigente**:
+O concurso de um curso com inscrição aberta e cujo período de seleção (na graduação) ou
+de matrícula (nos outros programas) inclui o dia de hoje. É o que a caixa do curso mostra.
+_Avoid_: turma ativa, oferta atual

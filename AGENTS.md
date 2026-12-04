@@ -188,6 +188,14 @@ With this information, you can construct URLs for the preview environment (same 
 - Regularly update dependencies
 - Use the .hlxignore file to prevent files from being served (same format as .gitingnore)
 
+## Migration from the AEM SPA portal
+
+- Porting a component, page or template from the AEM SPA portal (`new-portal`): read `docs/migracao/arquitetura.md` first. Block conventions, xwalk contract and tests: `docs/porte-aem-eds.md`.
+- Choosing the next block or template, or sizing one: `docs/migracao/escopo-do-site.md` has the whole-site scope from Adobe's scoping (5,024 pages, 26 visual templates, 29 block families, their variants) mapped to the component inventory.
+- Estimating time, or re-estimating after a delivery, a bug fix, a test catalog or a resolved decision: `docs/migracao/estimativa.md`, the live estimate for 1 dev + 1 QA. Its triggers say which rows change; totals come only from its script.
+- Plugins, hooks and MCP servers are declared in `.claude/settings.json` and `.mcp.json`. Setup and use: `docs/migracao/tooling-ia.md`.
+- Block CSS: tokens from `styles/tokens.css`, rem, logical properties. Rules, breakpoints and portal → token map: `docs/design-system/README.md`.
+
 ## Contributing
 
 - Follow the existing code style and patterns
