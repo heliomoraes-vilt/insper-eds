@@ -30,8 +30,8 @@ Os 60 componentes AEM se dividem assim:
 | **Total** | **32** | **60** | **39.323** | |
 
 Linhas = código de produção do React de cada componente (sem testes), medido em
-13/11/2026. Os 7 blocos complexos concentram dois terços do código: a estimativa da
-migração depende deles, não da contagem de blocos.
+13/11/2026. Os 7 blocos complexos concentram dois terços do código: a
+[estimativa](estimativa.md) depende deles, não da contagem de blocos.
 
 ## Progresso
 

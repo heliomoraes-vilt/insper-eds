@@ -29,15 +29,15 @@ Combinada com o dev em 04/12/2026. Cada etapa só começa quando a anterior fech
 |---|---|---|---|---|---|
 | 1 | Ler o original e o mapa | esta skill, `graphify` | agente | Opus | origem de cada dado |
 | 2 | Uso nas páginas | `scripts/uso-nas-paginas.py` | agente | Opus | formas de aplicação, propriedades |
-| 3 | Caso-modelo | `references/casos-resolvidos.md` | agente | Opus | ponto de partida e estimativa |
-| 4 | Catálogo de testes portados | `references/testes-portados.md` | agente | Opus | `testes-portados.md` |
+| 3 | Caso-modelo e faixa | `references/casos-resolvidos.md`, `docs/migracao/estimativa.md` | agente | Opus | ponto de partida e faixa do bloco |
+| 4 | Catálogo de testes portados | `references/testes-portados.md` | agente | Opus | `testes-portados.md`, faixa revista |
 | 5 | Referência medida | Claude in Chrome | agente | Opus | `referencia.md` |
 | 6 | Entrevista | `grilling` + `domain-modeling`; `/wayfinder` se houver neblina | agente; `/wayfinder` é do dev | Opus | decisões, `GLOSSARY.md`, ADRs |
 | 7 | Spec | `/to-spec` | dev (portão) | Opus | `spec.md` |
 | 8 | Tickets | `/to-tickets` | dev (portão) | Opus | `issues/NN-*.md` |
 | 9 | Implementação | `/implement` → agente `porte-executor`, com `tdd` | dev (portão), um ticket por vez | **Sonnet** | bloco com os cenários do ticket green |
 | 10 | Revisão e commit | `code-review` | agente | Opus | commit na branch |
-| 11 | PR e entrega | `pr`; push com o ok do dev | agente | Opus | PR com evidência, inventário |
+| 11 | PR e entrega | `pr`; push com o ok do dev | agente | Opus | PR com evidência, inventário, estimativa |
 | — | Bug num bloco entregue | `diagnosing-bugs` | agente | Opus | teste red que reproduz o bug |
 
 **Planejar e especificar é do Opus 5.5; executar é do Sonnet 5.5.** O `model: opus` desta
@@ -139,8 +139,10 @@ saída em [references/uso-e-fluxo.md](references/uso-e-fluxo.md).
 **c. Achar o caso-modelo.** Com a origem dos dados e a forma do componente, escolher em
 [references/casos-resolvidos.md](references/casos-resolvidos.md) o caso mais parecido
 (ou dois, se o componente combina padrões) e dizer ao dev qual e por quê. O caso dá o
-ponto de partida do model, das decisões, dos testes e do corte de tickets; a tabela de
-números de lá dá a estimativa contra as linhas do inventário.
+ponto de partida do model, das decisões, dos testes e do corte de tickets. Dizer também a
+faixa do bloco (dev e QA) na
+[estimativa viva](../../../docs/migracao/estimativa.md), o documento que guarda o tempo de
+cada entrega e é recalibrado por ela.
 
 **d. Catalogar os testes do original.** Achar os testes Playwright, Jest e JUnit que
 exercitam o componente e transformar cada um num cenário, com origem, esperado literal e
@@ -148,7 +150,9 @@ seam no EDS, em `.scratch/porte-<bloco>/testes-portados.md`. O que o código faz
 teste (`C`) entra na mesma tabela, e as medidas que só a referência cobre (`R`) entram
 depois do passo e. Receita em
 [references/testes-portados.md](references/testes-portados.md). Pronto quando todo teste
-do original virou cenário ou descarte com motivo.
+do original virou cenário ou descarte com motivo. Com o catálogo e o uso nas páginas
+prontos, rever a faixa do bloco pelo gatilho da estimativa e dizer ao dev a faixa nova, se
+mudou, antes da entrevista.
 
 **e. Medir a referência, visual primeiro.** Achar o componente em PROD
 ([scripts/find-in-prod.js](scripts/find-in-prod.js)) e medi-lo no Claude in Chrome. As
@@ -237,13 +241,18 @@ O ticket está resolvido quando:
    achados). Acrescentar o bloco a `casos-resolvidos.md` quando ele trouxe um padrão
    novo. Os dois arquivos ficam no `insper-eds`: se o repo de destino é outro, é um
    commit à parte lá, com o ok do dev.
+6. **Registrar na estimativa**, no mesmo commit do inventário: o Real da linha do bloco,
+   confirmado pelo dev e pelo QA, a faixa zerada (ou o resíduo combinado), uma linha em
+   Medições e o fator do tier, se a regra de recalibrar pedir. Depois rodar o script que o
+   documento indica; os totais nunca se editam à mão.
 
 ## 5. Manutenção
 
 Bug num bloco entregue: chamar `diagnosing-bugs` até ter um teste **red** que
 reproduza o bug. Depois disso, o ciclo recomeça na Fase 1 com uma spec curta em
-`.scratch/porte-<bloco>-bug-<slug>/`. Bug no portal original vai para os achados
-internos, não para o bloco.
+`.scratch/porte-<bloco>-bug-<slug>/`. Na entrega da correção, o tempo dela soma no Real
+do bloco na estimativa. Bug no portal original vai para os achados internos, não para o
+bloco.
 
 ## Fase 2: autoria
 
@@ -269,7 +278,7 @@ autorações do <bloco>"). Caso-modelo: `topics`, em
    de campos que o `uso-nas-paginas.py` mostra em uso, em `test/eds-port.html`, no contrato do model (linhas de campo e depois
    uma linha por item); cada campo com uma asserção do efeito. `npm run lint` e
    `npx playwright test` passam.
-6. **Entrega** como na Fase 1 (PR, merge do dev, inventário). Depois do merge, na UE:
+6. **Entrega** como na Fase 1 (PR, merge do dev, inventário, estimativa). Depois do merge, na UE:
    o painel mostra os campos; um bloco **inserido de novo** renderiza pronto; editar
    cada campo muda a página; as instâncias antigas continuam iguais. Copiar o
    `outerHTML` real de um bloco com campos e itens para `test/eds-port.html`.
