@@ -88,7 +88,8 @@ Um bloco ou template está pronto quando renderiza no preview igual a PROD, a 14
 | Requisitos | Entendimento confirmado, termos no `GLOSSARY.md`, decisões em `docs/adr/` | `grilling`, `domain-modeling`; `/wayfinder` quando há neblina |
 | Spec e tickets | `.scratch/<esforço>/spec.md` e `issues/NN-*.md` | `/to-spec`, `/to-tickets` (só o dev dispara) |
 | Contrato de autoria | `_<bloco>.json` com definição, model e filtro | Adobe `ue-component-model`, `content-modeling` |
-| Implementação | Bloco e teste no mesmo commit | `/implement` → `tdd`; Adobe `building-blocks`, `testing-blocks` |
+| Testes do original | Catálogo de cenários com origem e esperado | `insper-aem-to-eds` (`references/testes-portados.md`) sobre os testes Playwright, Jest e JUnit do `new-portal` |
+| Implementação | Bloco e teste no mesmo commit | `/implement` → agente `porte-executor` (Sonnet) com `tdd`; revisão e commit no Opus; Adobe `building-blocks`, `testing-blocks` |
 | Header e marca | `header` 1:1 com PROD, tokens de marca | Adobe `migrate-header`, `brand-setup` |
 | Revisão | Relatório de revisão | `code-review` (Matt Pocock) e `code-review` da Adobe |
 | PR | Corpo com antes/depois e link do preview | `pr` |

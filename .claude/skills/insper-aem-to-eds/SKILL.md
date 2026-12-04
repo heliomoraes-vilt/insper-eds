@@ -1,13 +1,15 @@
 ---
 name: insper-aem-to-eds
-description: Conduz o porte de um componente do portal Insper (AEM SPA, React + Sling Model) para um bloco EDS xwalk no repo de destino da migração, partindo do caso já portado mais parecido (share, instagram-timeline, accordion, topics), pelo fluxo das skills do Matt Pocock (grilling → /to-spec → /to-tickets → /implement com tdd → pr), com teste visual no Claude in Chrome contra PROD (visual → lógica e Content Fragments → autoria de imagens → placeholders de texto). Usar quando o dev pedir para portar, migrar ou levar um componente para EDS, seguir com o próximo bloco do inventário, retomar um porte em andamento, levar os campos do diálogo para um bloco aprovado, ou comparar um bloco do dev com o componente de PROD.
+description: Conduz o porte de um componente do portal Insper (AEM SPA, React + Sling Model) para um bloco EDS xwalk, na ordem combinada das skills do Matt Pocock (grilling e domain-modeling → /to-spec → /to-tickets → /implement com tdd → code-review → pr), com os testes do original portados como contrato do bloco, o uso do componente nas páginas e o mapa de fluxos como insumos, e a referência medida em PROD no Claude in Chrome. Planeja no Opus e executa no Sonnet. Usar quando o dev pedir para portar, migrar ou levar um componente para EDS, seguir com o próximo bloco do inventário, retomar um porte em andamento, levar os campos do diálogo para um bloco aprovado, ou comparar um bloco do dev com o componente de PROD.
+model: opus
 ---
 
 # insper-aem-to-eds
 
 Conduz o porte de **um** componente, do `new-portal` para um bloco no **repo de
 destino**: o repo EDS xwalk da sessão (o `insper-eds`, onde esta skill está
-versionada). Esta skill faz o que é específico do porte (ler o original inteiro, achar o
+versionada). Esta skill faz o que é específico do porte (ler o original inteiro, ver
+onde ele é usado nas páginas, portar os testes dele para o **catálogo**, achar o
 **caso-modelo**, medir a **referência** em PROD, conhecer o contrato xwalk) e entrega o
 resto às skills do plugin `mattpocock-skills`. Nos **portões** (`/to-spec`,
 `/to-tickets`, `/implement`) ela para e indica o comando, porque essas skills só o dev
@@ -15,6 +17,31 @@ pode disparar. Os portões são também a aprovação do dev, bloco a bloco.
 
 O **inventário** é o plano vivo: `docs/migracao/inventario-componentes.md` do
 `insper-eds`. Ele diz o próximo bloco, o tamanho do original e o status de cada um.
+
+## Ordem de execução e modelos
+
+Combinada com o dev em 04/12/2026. Cada etapa só começa quando a anterior fechou.
+
+| # | Etapa | Skill ou comando | Quem dispara | Modelo | Produto |
+|---|---|---|---|---|---|
+| 1 | Ler o original e o mapa | esta skill, `graphify` | agente | Opus | origem de cada dado |
+| 2 | Uso nas páginas | `scripts/uso-nas-paginas.py` | agente | Opus | formas de aplicação, propriedades |
+| 3 | Caso-modelo | `references/casos-resolvidos.md` | agente | Opus | ponto de partida e estimativa |
+| 4 | Catálogo de testes portados | `references/testes-portados.md` | agente | Opus | `testes-portados.md` |
+| 5 | Referência medida | Claude in Chrome | agente | Opus | `referencia.md` |
+| 6 | Entrevista | `grilling` + `domain-modeling`; `/wayfinder` se houver neblina | agente; `/wayfinder` é do dev | Opus | decisões, `GLOSSARY.md`, ADRs |
+| 7 | Spec | `/to-spec` | dev (portão) | Opus | `spec.md` |
+| 8 | Tickets | `/to-tickets` | dev (portão) | Opus | `issues/NN-*.md` |
+| 9 | Implementação | `/implement` → agente `porte-executor`, com `tdd` | dev (portão), um ticket por vez | **Sonnet** | bloco com os cenários do ticket green |
+| 10 | Revisão e commit | `code-review` | agente | Opus | commit na branch |
+| 11 | PR e entrega | `pr`; push com o ok do dev | agente | Opus | PR com evidência, inventário |
+| — | Bug num bloco entregue | `diagnosing-bugs` | agente | Opus | teste red que reproduz o bug |
+
+**Planejar e especificar é do Opus 5.5; executar é do Sonnet 5.5.** O `model: opus` desta
+skill vale no turno em que o dev a dispara com `/insper-aem-to-eds`. Se a sessão estiver em
+outro modelo, avisar o dev antes da etapa 1. A etapa 9 roda no agente
+`.claude/agents/porte-executor.md` (`model: sonnet`): a sessão do porte não escreve o
+código do bloco, só confere, revisa e commita.
 
 ## Prioridade: visual → lógica e Content Fragments → imagens → placeholders
 
@@ -40,7 +67,7 @@ código. Detalhes em [references/autoria.md](references/autoria.md).
 O roteiro do teste no Chrome (ambientes, iframes da UE, o que medir em cada
 prioridade) está em [references/teste-visual.md](references/teste-visual.md).
 
-**O porte tem duas fases.** A **Fase 1 (visual)** são as etapas 1 a 5 abaixo: o bloco
+**O porte tem duas fases.** A **Fase 1 (visual)** são as seções 1 a 5 abaixo: o bloco
 chega pronto, sem autoria. A **Fase 2 (autoria)** vem quando o dev pede para levar os
 campos do diálogo para o bloco já aprovado (ver "Fase 2: autoria", no fim). Montar
 **páginas** com os blocos portados é da skill `insper-aem-page-to-eds`, que pede a
@@ -74,7 +101,7 @@ registrado no mesmo dia: o padrão do bloco em
 | Estado | Fase |
 |---|---|
 | não existe | 1. Requisitos |
-| `referencia.md`, sem `spec.md` | 1. Requisitos (retomar a entrevista) |
+| `referencia.md` ou `testes-portados.md`, sem `spec.md` | 1. Requisitos (retomar) |
 | `spec.md`, sem `issues/` | 2. Design: portão `/to-tickets` |
 | `issues/` com tickets abertos | 3. Implementação: portão `/implement` |
 | todos os tickets resolvidos | 4. Entrega |
@@ -86,6 +113,8 @@ marcá-lo 🔵 no inventário.
 
 ## 1. Requisitos
 
+Etapas 1 a 6, no Opus.
+
 **a. Ler o original inteiro.** O `.tsx`, `.style.tsx` e `.types.ts`, e tudo o que
 eles importam (MicroComponents, os `case` usados de `Icon.tsx`, utils, bibliotecas),
 mais o diálogo (`_cq_dialog`) e o Sling Model. O comportamento costuma morar nas
@@ -93,15 +122,32 @@ dependências. O grafo do Graphify do `new-portal` acha esse caminho sem varrer 
 (`graphify query`/`path`, ver `docs/migracao/tooling-ia.md` do `insper-eds`).
 Classificar a **origem dos dados**: só autoria; resolvida no servidor (ler
 [references/dados-do-servidor.md](references/dados-do-servidor.md)); derivada da
-página; ou já buscada no browser.
+página; ou já buscada no browser. O mapa `docs/migracao/fluxos-e-estruturas.md` diz o que o
+servidor calcula, o que o browser busca, de que peças globais o componente depende e quais
+decisões em aberto o tocam ([references/uso-e-fluxo.md](references/uso-e-fluxo.md)).
 
-**b. Achar o caso-modelo.** Com a origem dos dados e a forma do componente, escolher em
+**b. Ver onde e como ele é usado.** Rodar
+[scripts/uso-nas-paginas.py](scripts/uso-nas-paginas.py) sobre o pacote de referência:
+templates e páginas, a forma de aplicação (aba, `anchorNavigation`, coluna de grid, slot
+do banner), os componentes dentro dele e, por propriedade, quantos valores distintos há.
+Isso alimenta a casa de cada valor na entrevista e as fixtures do catálogo. Leitura da
+saída em [references/uso-e-fluxo.md](references/uso-e-fluxo.md).
+
+**c. Achar o caso-modelo.** Com a origem dos dados e a forma do componente, escolher em
 [references/casos-resolvidos.md](references/casos-resolvidos.md) o caso mais parecido
 (ou dois, se o componente combina padrões) e dizer ao dev qual e por quê. O caso dá o
 ponto de partida do model, das decisões, dos testes e do corte de tickets; a tabela de
 números de lá dá a estimativa contra as linhas do inventário.
 
-**c. Medir a referência, visual primeiro.** Achar o componente em PROD
+**d. Catalogar os testes do original.** Achar os testes Playwright, Jest e JUnit que
+exercitam o componente e transformar cada um num cenário, com origem, esperado literal e
+seam no EDS, em `.scratch/porte-<bloco>/testes-portados.md`. O que o código faz sem
+teste (`C`) entra na mesma tabela, e as medidas que só a referência cobre (`R`) entram
+depois do passo e. Receita em
+[references/testes-portados.md](references/testes-portados.md). Pronto quando todo teste
+do original virou cenário ou descarte com motivo.
+
+**e. Medir a referência, visual primeiro.** Achar o componente em PROD
 ([scripts/find-in-prod.js](scripts/find-in-prod.js)) e medi-lo no Claude in Chrome. As
 instâncias no author se leem pelo MCP do AEM (`read-api`, leitura livre). Se o
 componente não estiver no ar, renderizar o React original
@@ -113,16 +159,18 @@ asserções de teste. Bugs do portal achados no caminho vão para
 `new-portal/.docs-internos/eds-port-poc/blocks/<bloco>/achados.md`, nunca para o repo
 de destino. Antes de medir, ler [references/armadilhas.md](references/armadilhas.md).
 
-**d. Entrevistar.** Chamar as skills `grilling` e `domain-modeling` com o que foi lido,
-medido e herdado do caso-modelo; cada decisão herdada vira uma pergunta curta. A árvore
-de decisões de um porte costuma ter estes galhos: a casa de cada valor (fixo no bloco,
+**f. Entrevistar.** Chamar as skills `grilling` e `domain-modeling` com o que foi lido,
+medido, catalogado e herdado do caso-modelo; cada decisão herdada vira uma pergunta
+curta. A árvore de decisões de um porte costuma ter estes galhos: a casa de cada valor (fixo no bloco,
 campo de imagem, campo, item filho ou placeholder, conforme `autoria.md`, começando por
 "alguma instância de PROD muda isto?"), o contrato xwalk (um campo por linha,
 `template.name` igual à pasta do bloco), a origem dos dados, os desvios aceitos em
 relação ao original, o comportamento nativo no lugar de estado JS, e as **seams** de
 teste. A seam padrão é o bloco renderizado no preview, via Playwright; regras puras
-usam `node:test`. Termos novos vão para o `GLOSSARY.md`, e decisões que valem para
-outros blocos viram ADR em `docs/adr/`, os dois no repo de destino.
+usam `node:test`. As seams do catálogo são confirmadas aqui, uma a uma, e cada forma de
+aplicação vista nas páginas vira uma pergunta: o bloco precisa funcionar nela? Termos
+novos vão para o `GLOSSARY.md`, e decisões que valem para outros blocos viram ADR em
+`docs/adr/`, os dois no repo de destino.
 
 Pronto quando a frontier da entrevista estiver vazia e o dev confirmar o
 entendimento. Se a entrevista mostrar neblina para mais de uma sessão (blocos marcados
@@ -137,18 +185,29 @@ porte de <bloco>".
 **Portão:** `/to-tickets .scratch/porte-<bloco>/spec.md`. Sugerir ao dev o corte em
 **tracer bullets**, cada um verificável sozinho no preview, a partir do corte do
 caso-modelo. Por exemplo: (01) contrato + render mínimo com fixture; (02) estados e
-interações; (03) dados e falhas do endpoint; (04) tema escuro e mobile. O dev aprova o
+interações; (03) dados e falhas do endpoint; (04) tema escuro e mobile. Cada ticket lista
+os IDs do catálogo que deixa green, e cada ID está em exatamente um ticket. O dev aprova o
 corte no próprio `/to-tickets`.
 
 ## 3. Implementação e testes
 
 **Portão:** `/implement .scratch/porte-<bloco>/issues/<NN>-*.md`, um ticket por vez,
-na branch `feat/porte-<bloco>` criada a partir da `main` atualizada. O `/implement`
-chama `tdd` (red → green nas seams combinadas) e `code-review`, e commita. As
-convenções que ele e o code-review leem estão em `docs/porte-aem-eds.md` do repo de
-destino.
+na branch `feat/porte-<bloco>` criada a partir da `main` atualizada. As convenções que o
+executor e o code-review leem estão em `docs/porte-aem-eds.md` do repo de destino.
+
+1. **Executar no Sonnet.** A sessão não implementa: chama o agente `porte-executor`
+   (Agent tool, `subagent_type: "porte-executor"`) com o caminho do ticket, a pasta
+   `.scratch/porte-<bloco>/`, o caso-modelo e a branch. Ele roda o `tdd`, um cenário do
+   catálogo por ciclo, e devolve um relatório sem commitar.
+2. **Conferir no Opus.** O relatório é do executor, não prova: rodar de novo
+   `npm run lint` e `npx playwright test`, e comparar os IDs green com os do ticket.
+3. **Revisar.** `code-review` sobre o diff do ticket. O que ele apontar volta ao executor,
+   com a lista, até a revisão sair limpa.
+4. **Commitar** na branch, marcar os IDs do ticket com ✅ no catálogo e seguir para o
+   próximo ticket.
 
 O ticket está resolvido quando:
+- todos os IDs do catálogo listados nele estão green;
 - `npx playwright test` e `npm run lint` passam;
 - as asserções batem com os números de `referencia.md`;
 - o checklist manual do ticket (leitor de tela, Universal Editor) está marcado ou
@@ -201,9 +260,10 @@ autorações do <bloco>"). Caso-modelo: `topics`, em
 4. **Mostrar a tabela ao dev antes de implementar**, a não ser que o pedido já seja
    "analise e adicione". Gravar em `.scratch/porte-<bloco>/autoria.md`: tabela e
    decisões. Ela faz o papel da spec; não há portão `/to-spec` nesta fase.
-5. **Implementar com `tdd`**, sem mudar o que a Fase 1 renderiza: sem nada preenchido,
+5. **Implementar com o `porte-executor`** (Sonnet, `tdd`), como na etapa 9, sem mudar o
+   que a Fase 1 renderiza: sem nada preenchido,
    o bloco fica igual, e as instâncias já autoradas também. Uma fixture por combinação
-   de campos em `test/eds-port.html`, no contrato do model (linhas de campo e depois
+   de campos que o `uso-nas-paginas.py` mostra em uso, em `test/eds-port.html`, no contrato do model (linhas de campo e depois
    uma linha por item); cada campo com uma asserção do efeito. `npm run lint` e
    `npx playwright test` passam.
 6. **Entrega** como na Fase 1 (PR, merge do dev, inventário). Depois do merge, na UE:

@@ -14,7 +14,21 @@ comportamento observáveis; bugs do portal vão para os achados internos.
 
 - Arquivos e linhas: <pasta React (n), dependências que carregam comportamento (n)>
 - Diálogo → props: <campo do diálogo → prop do Sling Model → efeito>
-- Origem dos dados: <autoria | servidor (service X) | browser (endpoint Y)>
+- Origem dos dados: <autoria | servidor (service X) | browser (endpoint Y)>, com a
+  seção do mapa (`fluxos-e-estruturas.md`) que a descreve
+- Decisões em aberto que tocam o bloco: <número da arquitetura e recomendação>
+
+## Uso nas páginas
+
+Saída do `uso-nas-paginas.py` sobre o pacote de referência (só contagens):
+
+| Forma de aplicação | Templates | Instâncias |
+|---|---|---|
+| <aba de genericTabV2> | <cursos> | <6> |
+
+- Propriedades constantes: <prop = valor>
+- Propriedades que variam: <prop: n distintos>
+- Dependências fora da página: <CF docente (n), tag `programas:`…>
 
 ## Medidas
 

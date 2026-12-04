@@ -14,6 +14,7 @@ quando usar cada peça. Versões conferidas em 03/12/2026.
 | Graphify CLI (`graphifyy` no PyPI, 0.9.125) | Grafo de conhecimento do código | máquina | `uv tool`, em `~/.local/bin/graphify` |
 | Graphify skill e hooks | `/graphify` e lembrete de consultar o grafo antes de buscar | projeto | `.claude/skills/graphify/`, hooks em `.claude/settings.json`, seção no `CLAUDE.md` e `.claude/CLAUDE.md` |
 | Skill `insper-aem-to-eds` | Porte de um componente para um bloco | projeto | `.claude/skills/insper-aem-to-eds/` |
+| Agente `porte-executor` (Sonnet) | Implementa um ticket do porte com `tdd`; a sessão do porte, no Opus, planeja, revisa e commita | projeto | `.claude/agents/porte-executor.md` |
 | Demais skills `insper-*` | Porte de páginas e gates do portal | máquina e `new-portal` | `~/.claude/skills/`, `new-portal/.claude/skills/` |
 
 ## Primeira vez numa máquina
@@ -151,7 +152,7 @@ não gravam no author.
 
 | Skill | Uso na migração |
 | --- | --- |
-| `insper-aem-to-eds` | Porte de um bloco a partir do bloco já portado mais parecido, com medição em PROD pelo Claude in Chrome; lê e atualiza o [inventário](inventario-componentes.md) |
+| `insper-aem-to-eds` | Porte de um bloco a partir do bloco já portado mais parecido, com os testes do original portados num catálogo, o uso nas páginas do pacote de referência e medição em PROD pelo Claude in Chrome; lê e atualiza o [inventário](inventario-componentes.md). A ordem das etapas e o modelo de cada uma estão no `SKILL.md` |
 | `insper-aem-page-to-eds` | Porte das páginas de um template a partir do pacote de conteúdo |
 | `insper-component-showcase` | Autorar no author local do portal os estados que PROD não exercita, para medir a referência |
 | `insper-code-review`, `insper-dod-check`, `insper-generate-tests`, `insper-deploy-*`, `insper-doctor`, `insper-task-from-pdf`, `insper-spec-from-task`, `insper-internal-task` | No `new-portal` (Artemis, Maven, Cloud Manager), quando o porte gera mudança ou tarefa no portal |
