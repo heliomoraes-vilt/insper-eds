@@ -72,7 +72,7 @@ Uma linha por entrega. Desvio = real de dev ÷ ponto médio da faixa original.
 A faixa simples, 0,75–1,5, já soma ao `topics` o que ele não teve: review humano, leitura
 das decisões, testes manuais na UE e uma rodada de correção. As faixas de médio e complexo
 são extrapolação até a primeira medição de cada tier. Os melhores candidatos são
-`discipline-accordion` ou `price-table` (médio com GraphQL) e `instructors` ou `header`
+`discipline-accordion` ou `price-table` (médio com servlet novo no portal) e `instructors` ou `header`
 (complexo sem contrato de dados).
 
 ## Por bloco
@@ -86,25 +86,25 @@ são extrapolação até a primeira medição de cada tier. Os melhores candidat
 | 3 | `accordion` | — | 0 | 0 | — | pronto |
 | 4 | `breadcrumb` | Breadcrumb (1) | 0,5–1 | 0,25–0,5 | — | em andamento; derivado da árvore |
 | 5 | `generic-list` | — | 0,75–1,5 | 0,25–0,5 | — | caso accordion |
-| 6 | `knowledge` | — | 1,5–2,5 | 0,5–1 | — | GraphQL: depende da rota até o publish (decisão 7) |
+| 6 | `knowledge` | — | 2–3,5 | 0,75–1,25 | — | servlet novo no portal (decisão 4); rota até o publish (decisão 7) |
 | 7 | `embed` | Embed Iframe (2), Columns Video (1) | 1–1,5 | 0,5 | — | dois componentes num bloco |
 | 8 | `topics` | — | 0 | 0 | 0,5 / — | pronto, com autoria |
 | 9 | `columns / seção` | Columns Sidebar (7), Columns Logos (2), Columns Profile (1) | 2–3 | 1–1,5 | — | grade do portal na seção; 10 variantes de layout |
 | 10 | `search-link` | — | 1–1,5 | 0,25–0,5 | — |  |
 | 11 | `fragment` | — | 0,25–0,5 | 0,25 | — | nativo do EDS |
-|  | **Subtotal** |  | **7,5–12,75** | **3,75–5,5** | **0,5 / 0** |  |
+|  | **Subtotal** |  | **8–13,75** | **4–5,75** | **0,5 / 0** |  |
 
 ### Médios
 
 | # | Bloco | Variantes na análise da Adobe | Dev (d) | QA (d) | Real (dev / QA) | O que pesa |
 | --- | --- | --- | --- | --- | --- | --- |
-| 12 | `discipline-accordion` | — | 2–3 | 0,75–1 | — | GraphQL |
+| 12 | `discipline-accordion` | — | 2,5–4 | 1–1,25 | — | servlet novo no portal (decisão 4) |
 | 13 | `banner-sidebar` | (dentro de Columns Sidebar) | 1,5–2,5 | 0,5–1 | — |  |
 | 14 | `anchor-nav` | Anchor Nav (1) | 2–3 | 1 | — | envolve o corpo da página de curso de EE |
 | 15 | `tabs` | Tabs Filter (3) | 2–3 | 1 | — |  |
-| 16 | `price-table` | — | 2,5–4 | 1–1,5 | — | GraphQL + turma escolhida (estado compartilhado) |
+| 16 | `price-table` | — | 3–5 | 1,25–1,75 | — | servlet novo no portal (decisão 4) + turma escolhida (estado compartilhado) |
 | 17 | `cookie-consent` | — | 2–3 | 1 | — | decidir se passa a bloquear tags |
-| 18 | `webinar` | — | 2–3 | 0,75–1 | — | GraphQL |
+| 18 | `webinar` | — | 2,5–4 | 1–1,25 | — | servlet novo no portal (decisão 4) |
 | 19 | `course-search` | Columns Course Search (1) | 2–3,5 | 1 | — | busca |
 | 20 | `teacher` | Hero Profile (4), Social Links (1), Article Byline Alt | 4–7 | 1,5–2 | — | CF resolvido no servidor; só campos públicos; 349 páginas de docente |
 | 21 | `whatsapp-button` | — | 1,5–2,5 | 0,75–1 | — | coordenação com cookies, CTA fixo e caixa flutuante |
@@ -112,20 +112,20 @@ são extrapolação até a primeira medição de cada tier. Os melhores candidat
 | 23 | `footer` | — (fora da análise) | 2–3 | 1 | — | variantes de EE |
 | 24 | `cards` | Cards Feature (11), Path Selector (1) | 4–6 | 1,5–2 | — | 5 componentes num bloco |
 | 25 | `hero` | Hero Banner (56), Carousel Hero (11) | 4–7 | 2–3 | — | 67 variantes, quase todas de cor (decisão 9) |
-|  | **Subtotal** |  | **35,5–56,5** | **15,25–19,5** | **0 / 0** |  |
+|  | **Subtotal** |  | **37–59,5** | **16–20,25** | **0 / 0** |  |
 
 ### Complexos
 
 | # | Bloco | Variantes na análise da Adobe | Dev (d) | QA (d) | Real (dev / QA) | O que pesa |
 | --- | --- | --- | --- | --- | --- | --- |
-| 26 | `genio` | — | 5–8 | 1,5–2 | — | GraphQL + wizard |
-| 27 | `instructors` | Cards Faculty (4) | 6–10 | 1,5–2,5 | — | sem contrato de dados: query de docentes só com campos públicos |
-| 28 | `news` | Article Byline (2, ~4 mil páginas), Cards News (2) | 8–13 | 2,5–3,5 | — | protótipo a refazer; corpo da notícia: CF lido no browser ou levado para a página |
+| 26 | `genio` | — | 5,5–9 | 1,75–2,25 | — | servlet novo no portal (decisão 4) + wizard |
+| 27 | `instructors` | Cards Faculty (4) | 6–10 | 1,5–2,5 | — | sem contrato de dados: servlet de docentes só com campos públicos (decisão 4) |
+| 28 | `news` | Article Byline (2, ~4 mil páginas), Cards News (2) | 8,5–14 | 2,75–3,75 | — | protótipo a refazer; servlet novo no portal (decisão 4); corpo da notícia: servlet ou levado para a página |
 | 29 | `events` | Columns Event Details (1), Cards Event (2) | 8–13 | 2,5–3,5 | — | /bin/events; 1.396 páginas |
 | 30 | `header` | — (fora da análise) | 8–13 | 2,5–3 | — | sem contrato de dados; variantes de EE; busca no header |
 | 31 | `search` | Course Finder (5), Search Site (1), Listing Toolbar (1), Faculty Directory (1) | 12–20 | 3,5–5 | — | proxy do Turing no publish (decisão 5) |
 | 32 | `course-banner` | Hero Course (17) | 12–20 | 4–6 | — | caixa do curso por servlet (decisão 8), caixa flutuante, 17 variantes |
-|  | **Subtotal** |  | **59–97** | **18–25,5** | **0 / 0** |  |
+|  | **Subtotal** |  | **60–99** | **18,5–26** | **0 / 0** |  |
 
 ## Fora dos blocos
 
@@ -139,9 +139,10 @@ são extrapolação até a primeira medição de cada tier. Os melhores candidat
 | Placeholders no author e idioma pt/en | 0,5–1 | 0,25–0,5 | — |
 | Casca global: Target, Launch, GTM, pixel e `conversion_click`, scripts dos CFs (Libras), UTM, 404 | 5–9 | 2–3 | — |
 | Módulo de curso em `/scripts/` (caixa memorizada, evento de turma) | 1–2 | 0,5 | — |
-| Rota da CDN até o publish, `Cache-Control` nas queries, hosts (decisões 7 e 11) | 3–5 | 1–1,5 | — |
+| Base dos servlets de dados no portal: consulta no servidor, seletores, `Cache-Control`, filtro do dispatcher, primeira entrega pelo fluxo do `new-portal` (decisão 4) | 2–4 | 0,5–1 | — |
+| Rota da CDN até o publish, `Cache-Control` nos servlets, hosts (decisões 7 e 11) | 3–5 | 1–1,5 | — |
 | Indexação da busca (decisão 10) | 2–5 | 0,5–1 | — |
-| **Subtotal** | **16,5–31** | **5,5–9** | **0 / 0** |
+| **Subtotal** | **18,5–35** | **6–10** | **0 / 0** |
 
 ### Páginas (conversor e templates)
 
@@ -183,17 +184,17 @@ são extrapolação até a primeira medição de cada tier. Os melhores candidat
 <!-- totais:inicio -->
 | Frente | Dev (d) | QA (d) | Realizado (dev / QA) |
 | --- | --- | --- | --- |
-| Blocos | 102–166,25 | 37–50,5 | 0,5 / 0 |
-| Fundação (Onda 0) | 16,5–31 | 5,5–9 | 0 / 0 |
+| Blocos | 105–172,25 | 38,5–52 | 0,5 / 0 |
+| Fundação (Onda 0) | 18,5–35 | 6–10 | 0 / 0 |
 | Páginas (conversor e templates) | 27,5–50 | 13,5–22,5 | 0 / 0 |
 | Conteúdo e ambiente | 3–6 | 1–2 | 0 / 0 |
 | Corte | 10–19 | 5–8,5 | 0 / 0 |
-| **Restante** | **159–272,25** | **62–92,5** | **0,5 / 0** |
+| **Restante** | **164–282,25** | **64–95** | **0,5 / 0** |
 
-- **Dev restante:** 159–272,25 dias úteis, ou 7,6–13,0 meses com 1 dev; centro em 215,5 dias, ~10,3 meses.
-- **QA restante:** 62–92,5 dias, 34,0–39,0% da carga do dev, em esteira: só pesa no fim, +1 semana.
-- **Até a aprovação**, com 2,5–5,0 semanas de QA do cliente depois da última entrega: 8,4–14,4 meses.
-- **Primeiro marco, notícias no EDS (2.870 páginas, 57% do site, com convivência por caminho):** 48,25–84,25 dias de dev, 2,3–4,0 meses.
+- **Dev restante:** 164–282,25 dias úteis, ou 7,8–13,4 meses com 1 dev; centro em 223 dias, ~10,6 meses.
+- **QA restante:** 64–95 dias, 33,7–39,0% da carga do dev, em esteira: só pesa no fim, +1 semana.
+- **Até a aprovação**, com 2,5–5,0 semanas de QA do cliente depois da última entrega: 8,6–14,9 meses.
+- **Primeiro marco, notícias no EDS (2.870 páginas, 57% do site, com convivência por caminho):** 50,75–89,25 dias de dev, 2,4–4,2 meses.
 <!-- totais:fim -->
 
 O dev é o caminho crítico. O QA testa o item anterior enquanto o dev faz o próximo. O que
@@ -202,9 +203,9 @@ blocos simples e nos templates pequenos.
 
 ## O que mexe na faixa
 
-1. **De onde vem o corpo da notícia.** Um CF lido no browser deixa o texto de 2.870 páginas
-   fora do HTML, o que pesa no SEO e depende da rota até o publish. Levado para a página, o
-   conversor precisa ler os CFs. A diferença é de ±5 dias, e a decisão vem antes do bloco
+1. **De onde vem o corpo da notícia.** Lido no browser, mesmo por servlet, ele deixa o texto
+   de 2.870 páginas fora do HTML, o que pesa no SEO e depende da rota até o publish. Levado
+   para a página, o conversor precisa ler os CFs. A diferença é de ±5 dias, e a decisão vem antes do bloco
    `news`.
 2. **Template visual não é template do AEM.** O inventário de um pacote da árvore `pt`
    inteira fecha a parte de páginas.
@@ -216,6 +217,8 @@ blocos simples e nos templates pequenos.
 6. **Corte das notícias sem conferência visual** na análise da Adobe.
 7. **Vazão do QA do cliente:** é ela que define a data de aprovação.
 8. **Decisões do dev:** 400–600 no projeto, e todas passam por ele.
+9. **Fluxo de entrega do `new-portal`:** cada servlet novo passa por MR, release e Cloud
+   Manager. A fila de lá pode atrasar a verificação do bloco no dev, e não está na conta.
 
 ## Origem dos números
 
@@ -226,4 +229,9 @@ blocos simples e nos templates pequenos.
   - as variantes e o volume de páginas do [escopo do site](escopo-do-site.md);
   - as decisões 6 a 11 do [mapa de fluxos](fluxos-e-estruturas.md) como itens da fundação;
   - o custo de planejamento do catálogo de testes portados.
+- Decisão de 04/12/2026 ([ADR 0005](../adr/0005-dados-do-backend-por-servlet-no-portal.md)):
+  dados do backend por servlet no publish do portal. Somou a base dos servlets na fundação e
+  0,5–1 dia de dev (0,25 de QA) a cada bloco que troca persisted query por servlet novo. O
+  `course-banner` já contava com o servlet da decisão 8, e `events` e `search` reaproveitam
+  servlets que já existem.
 - O QA do cliente usa a mediana medida no board do projeto: ~12 dias úteis por entrega.

@@ -1,9 +1,13 @@
-# Quando o Sling Model busca dados no servidor
+# Dados do backend: servlet no publish do portal
 
 No AEM SPA, muita coisa chega pronta no `model.json` porque o Sling Model chama um
 service no servidor: token de API externa, Content Fragment resolvido, consulta ao
-JCR. No EDS não há renderização no servidor, então o bloco precisa buscar esses dados
-no browser. **Segredos nunca vão para o browser.**
+JCR. Outra parte o React busca no browser, por persisted query GraphQL. No EDS não há
+renderização no servidor, então o bloco busca esses dados no browser, sempre de um
+**servlet no publish do portal**. O AEM do portal continua no ar e serve os dois sites
+([ADR 0005](../../../../docs/adr/0005-dados-do-backend-por-servlet-no-portal.md)). Persisted
+query lida pelo bloco fica descartada: o servlet roda a consulta ou o service no servidor
+e devolve só o que o bloco usa. **Segredos nunca vão para o browser.**
 
 ## Padrão validado (instagram-timeline)
 
@@ -45,8 +49,22 @@ javac --release 11 -proc:none -d <scratchpad> -cp "$CP" <Servlet.java>
 o `maven-dependency-plugin` não está em cache offline). Compilar não é rodar: dizer
 "compila, não rodou no AEM".
 
+Com a proposta aprovada pelo dev, o servlet vira tarefa no `new-portal` e segue o fluxo
+de lá (MR para develop e release, deploy pelo Cloud Manager), fora do PR do bloco. O bloco
+só fecha a verificação no dev depois do deploy do servlet no ambiente que o site EDS usa.
+Registrar o tempo do servlet à parte no `medicao.md` e no Real da estimativa.
+
 ## Blocos que vão precisar disso
 
-`teacher`, `instructors` e `header` estão marcados "sem contrato" no plano: o Sling
-Model monta os dados no servidor. Começar pela leitura do model e do service antes de
-desenhar o bloco.
+Antes de desenhar um servlet novo, procurar no portal um que já sirva os dados:
+`/bin/events` (`events`), `/bin/search*` (`search`, `course-search`, `newsList`) e o do
+Instagram já existem.
+
+- **GraphQL → servlet novo:** `knowledge`, `discipline-accordion`, `price-table`,
+  `webinar`, `genio`, `news` e `course-banner`. A caixa do curso usa o servlet da
+  decisão 8, que devolve a caixa pronta. A persisted query que o React chama, listada em
+  `docs/migracao/fluxos-e-estruturas.md` (seção "Dados que o browser busca"), diz o que o
+  servlet precisa devolver.
+- **Sem contrato de dados:** `teacher`, `instructors` e `header`. O Sling Model monta os
+  dados no servidor, então começar pela leitura do model e do service antes de desenhar
+  o bloco.
